@@ -1,0 +1,3434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Лист" />
+  <title>Лист — пространство для мыслей, практик и результатов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --bg-desktop: #EFEAE1;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE7;
+      --surface-hover: #ECE6DC;
+      --border: #E8E1D6;
+      --text: #262421;
+      --text-muted: #6E6A63;
+      --text-soft: #969086;
+
+      --sage: #5C6F58;
+      --sage-dark: #495945;
+      --sage-soft: rgba(92, 111, 88, 0.13);
+      --sage-mid: rgba(92, 111, 88, 0.36);
+
+      --ochre: #C88A55;
+      --ochre-dark: #A56C3B;
+      --ochre-soft: rgba(200, 138, 85, 0.14);
+
+      --sand: #CFC5B7;
+      --sand-soft: rgba(207, 197, 183, 0.32);
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 2px 10px rgba(38, 36, 33, 0.035);
+      --shadow-float: 0 10px 28px rgba(38, 36, 33, 0.12);
+
+      --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-desktop);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    .app-frame {
+      position: relative;
+      max-width: 460px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: 0 0 40px rgba(38, 36, 33, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    @media (max-width: 480px) {
+      html, body { background: var(--bg); }
+      .app-frame { box-shadow: none; max-width: 100%; }
+    }
+
+    .serif { font-family: var(--font-serif); }
+    h1, h2, h3, p { margin: 0; }
+
+    .screen-header {
+      padding: 22px 20px 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .screen-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 3px;
+    }
+
+    .screen-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 6px 20px 104px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(232, 225, 214, 0.65);
+    }
+
+    .card-soft {
+      background: var(--surface-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      border: 1px solid rgba(232, 225, 214, 0.6);
+    }
+
+    .card-echo {
+      background: linear-gradient(145deg, #FFFFFF 0%, #FBF6EE 100%);
+      border: 1px solid rgba(200, 138, 85, 0.25);
+      position: relative;
+    }
+
+    .card-nudge {
+      background: linear-gradient(145deg, #F5F8F4 0%, #FFFFFF 100%);
+      border: 1px solid rgba(92, 111, 88, 0.26);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeSlideIn 0.28s ease;
+    }
+
+    .section-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+      margin-bottom: -6px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .link-subtle {
+      font-size: 13px;
+      color: var(--sage);
+      font-weight: 500;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chip-scroll::-webkit-scrollbar { display: none; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: all 0.18s ease;
+      border: 1px solid transparent;
+    }
+
+    .chip.active {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .tag-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .badge-sage {
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+    }
+
+    .badge-ochre {
+      background: var(--ochre-soft);
+      color: #9A6436;
+    }
+
+    .badge-sand {
+      background: var(--sand-soft);
+      color: var(--text-muted);
+    }
+
+    .segmented {
+      display: flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+    }
+
+    .segmented button {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(38, 36, 33, 0.08);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: transform 0.12s ease, background 0.18s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--sage-dark); }
+
+    .btn-ochre {
+      background: var(--ochre);
+      color: #FFFFFF;
+    }
+    .btn-ochre:hover { background: var(--ochre-dark); }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: var(--surface-hover); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background: transparent;
+      transition: background 0.18s ease;
+    }
+    .icon-btn:hover { background: var(--surface-soft); color: var(--text); }
+
+    /* Voice & Dictation UI */
+    .label-with-mic {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dictate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: var(--sage-dark);
+      border: 1px solid rgba(92, 111, 88, 0.2);
+      transition: all 0.18s ease;
+    }
+    .dictate-btn.listening {
+      background: var(--ochre);
+      color: #FFFFFF;
+      border-color: var(--ochre);
+    }
+
+    .dictation-status {
+      font-size: 12px;
+      color: #9A6436;
+      background: var(--ochre-soft);
+      padding: 6px 10px;
+      border-radius: 10px;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ochre);
+      flex-shrink: 0;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    .dictate-btn.listening .pulse-dot {
+      background: #FFFFFF;
+    }
+
+    .voice-recorder-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .voice-recorder-box.recording {
+      background: #FBF4EB;
+      border-color: rgba(200, 138, 85, 0.45);
+    }
+
+    .voice-player-card {
+      margin-top: 10px;
+      background: var(--surface-soft);
+      border: 1px solid rgba(232, 225, 214, 0.8);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .voice-player-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sage-dark);
+    }
+
+    .voice-audio-el {
+      width: 100%;
+      height: 36px;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.45; }
+    }
+
+    .practice-today {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .practice-today.status-done {
+      background: #F6F9F5;
+      border-color: rgba(92, 111, 88, 0.28);
+    }
+
+    .practice-today.status-partial {
+      background: #FBFBF8;
+      border-color: rgba(92, 111, 88, 0.2);
+    }
+
+    .practice-today.status-pause {
+      background: #F7F4EE;
+      border-color: var(--border);
+    }
+
+    .practice-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .practice-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .practice-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .status-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .status-pill .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      transition: all 0.2s ease;
+    }
+
+    .status-pill.active-done {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+    .status-pill.active-done .dot {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    .status-pill.active-partial {
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      box-shadow: inset 0 0 0 1px rgba(92, 111, 88, 0.3);
+    }
+    .status-pill.active-partial .dot {
+      background: linear-gradient(90deg, var(--sage) 50%, transparent 50%);
+      border-color: var(--sage);
+    }
+
+    .status-pill.active-pause {
+      background: var(--sand-soft);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px rgba(150, 144, 134, 0.35);
+    }
+    .status-pill.active-pause .dot {
+      background: var(--sand);
+      border-color: var(--text-muted);
+    }
+
+    .log-extra {
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .mood-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mood-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .mood-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mood-btn {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .mood-btn.selected {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage-dark);
+      font-weight: 600;
+    }
+
+    .inline-note-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      outline: none;
+    }
+    .inline-note-input:focus { border-color: var(--sage); }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: 1fr 1fr 62px 1fr 1fr;
+      align-items: center;
+      z-index: 40;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-soft);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 2px;
+    }
+
+    .nav-item.active {
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    .nav-plus-wrap {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .nav-plus {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(92, 111, 88, 0.34);
+      transform: translateY(-6px);
+      transition: transform 0.15s ease, background 0.18s ease;
+    }
+    .nav-plus:hover { background: var(--sage-dark); }
+    .nav-plus:active { transform: translateY(-4px) scale(0.95); }
+
+    .plus-tooltip {
+      position: absolute;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      background: var(--text);
+      color: #FAF7F2;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      text-align: center;
+      box-shadow: var(--shadow-float);
+      z-index: 45;
+      animation: fadeSlideIn 0.3s ease;
+    }
+    .plus-tooltip::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: var(--text) transparent transparent;
+    }
+
+    .kb-quote {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.48;
+      color: var(--text);
+    }
+
+    .kb-details {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      white-space: pre-line;
+    }
+
+    .kb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--surface-soft);
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      outline: none;
+      font-size: 14px;
+    }
+    .search-box input:focus { border-color: var(--sage); }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+    }
+
+    .cal-cell.is-today {
+      border-color: var(--text);
+      font-weight: 700;
+    }
+
+    .cal-cell.clickable { cursor: pointer; }
+    .cal-cell.done { background: var(--sage); color: #FFFFFF; }
+    .cal-cell.partial {
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      border-color: rgba(92, 111, 88, 0.35);
+    }
+    .cal-cell.pause { background: var(--sand-soft); color: var(--text-muted); }
+
+    .rhythm-bars {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 82px;
+      margin-top: 14px;
+      padding-bottom: 4px;
+    }
+
+    .rhythm-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 5px;
+    }
+
+    .rhythm-bar {
+      width: 100%;
+      max-width: 16px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      min-height: 8px;
+    }
+
+    .rhythm-bar.has-done { background: var(--sage); }
+    .rhythm-bar.has-partial { background: var(--sage-mid); }
+    .rhythm-bar.has-pause { background: var(--sand); }
+
+    .rhythm-day-num {
+      font-size: 10px;
+      color: var(--text-soft);
+    }
+
+    .detail-view {
+      position: fixed;
+      inset: 0;
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--bg);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .detail-topbar {
+      position: sticky;
+      top: 0;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(232, 225, 214, 0.7);
+      z-index: 5;
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(38, 36, 33, 0.38);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 80;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 460px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--bg);
+      border-radius: 24px 24px 0 0;
+      padding: 12px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -8px 32px rgba(38, 36, 33, 0.15);
+      animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--sand);
+      margin: 0 auto 16px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .quick-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quick-tile:active { transform: scale(0.98); }
+
+    .quick-tile-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      outline: none;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--sage);
+    }
+    .textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .optional-toggle {
+      font-size: 13px;
+      color: var(--sage);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .onboarding {
+      min-height: 100dvh;
+      padding: 28px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .ob-progress { display: flex; gap: 6px; }
+    .ob-bar {
+      flex: 1;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--border);
+      transition: background 0.25s ease;
+    }
+    .ob-bar.filled { background: var(--sage); }
+
+    .ob-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--sage);
+      color: #FAF7F2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 24px rgba(92, 111, 88, 0.24);
+    }
+
+    .ob-title {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.22;
+      margin-bottom: 12px;
+    }
+
+    .ob-desc {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .preset-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      width: 100%;
+    }
+    .preset-card.selected {
+      border-color: var(--sage);
+      background: #F4F7F3;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 20px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: #FAF7F2;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-float);
+      z-index: 120;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-gap { display: flex; align-items: center; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="app-frame" id="app"></div>
+
+  <script>
+    const STORAGE_KEY = 'list_mvp_prototype_v1';
+    const AUDIO_DB_NAME = 'list_voice_clips_v1';
+    const AUDIO_STORE = 'clips';
+
+    // =========================
+    // IndexedDB Audio Storage
+    // =========================
+    let audioDbPromise = null;
+    const audioUrlCache = {};
+
+    function openAudioDb() {
+      if (audioDbPromise) return audioDbPromise;
+      audioDbPromise = new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('IndexedDB недоступен'));
+        const req = indexedDB.open(AUDIO_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(AUDIO_STORE)) {
+            db.createObjectStore(AUDIO_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      return audioDbPromise;
+    }
+
+    async function saveAudioBlob(id, blob) {
+      const db = await openAudioDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(AUDIO_STORE, 'readwrite');
+        tx.objectStore(AUDIO_STORE).put({ id, blob, type: blob.type || 'audio/mp4', savedAt: Date.now() });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getAudioBlob(id) {
+      const db = await openAudioDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(AUDIO_STORE, 'readonly');
+        const req = tx.objectStore(AUDIO_STORE).get(id);
+        req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function getAudioUrl(id) {
+      if (!id) return null;
+      if (audioUrlCache[id]) return audioUrlCache[id];
+      try {
+        const blob = await getAudioBlob(id);
+        if (!blob) return null;
+        const url = URL.createObjectURL(blob);
+        audioUrlCache[id] = url;
+        return url;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // =========================
+    // Utilities
+    // =========================
+    function localDateStr(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function offsetDateStr(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return localDateStr(d);
+    }
+
+    function formatRuDateLong(date = new Date()) {
+      const str = date.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function formatRuDateShort(isoStr) {
+      if (!isoStr) return '';
+      const parts = isoStr.split('-').map(Number);
+      if (parts.length !== 3) return isoStr;
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      return dt.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+    }
+
+    function formatDuration(sec = 0) {
+      const s = Math.max(0, Math.round(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${String(r).padStart(2, '0')}`;
+    }
+
+    function greetingByHour() {
+      const h = new Date().getHours();
+      if (h < 12) return 'Спокойного утра';
+      if (h < 18) return 'Хорошего дня';
+      return 'Тихого вечера';
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function esc(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function pluralRaz(n) {
+      const mod10 = n % 10;
+      const mod100 = n % 100;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} раза`;
+      return `${n} раз`;
+    }
+
+    const ICONS = {
+      leaf: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
+      sun: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+      compass: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+      book: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
+      waves: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-8"/><path d="M16 8h4v4"/></svg>`,
+      plus: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
+      spark: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg>`,
+      bulb: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>`,
+      checkCircle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>`,
+      refresh: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>`,
+      back: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
+      search: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+      arrowRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
+      close: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
+      mic: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M8 21h8"/></svg>`,
+      stop: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>`,
+      trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>`
+    };
+
+    const DEFAULT_SPHERES = [
+      'Энергия и тело',
+      'Мышление',
+      'Спокойствие',
+      'Обучение',
+      'Творчество',
+      'Проекты',
+      'Отношения'
+    ];
+
+    const OB_PRESETS = [
+      { title: '3 строчки перед сном', steps: 'Выписать главное впечатление дня и то, за что хочется себя поблагодарить.' },
+      { title: '10 минут чтения без телефона', steps: 'Отложить телефон в другую комнату и спокойно почитать книгу.' },
+      { title: 'Пауза тишины утром', steps: '3 минуты просто посидеть с чашкой воды или чая, не включая ленту новостей.' }
+    ];
+
+    const SOURCE_TYPES = ['Книга', 'Видео / подкаст', 'Курс', 'Разговор', 'Личный опыт'];
+
+    const PRACTICE_STATUS_LABELS = {
+      active: 'Активна',
+      paused: 'На паузе',
+      works: 'Оставляю в жизни',
+      archived: 'Архив'
+    };
+
+    const IDEA_STATUS_LABELS = {
+      draft: 'Черновик',
+      focus: 'В фокусе',
+      done: 'Воплощено',
+      archived: 'Архив'
+    };
+
+    const VERDICT_LABELS = {
+      works: 'Работает',
+      unclear: 'Пока непонятно',
+      no: 'Не подошло'
+    };
+
+    const MOODS = [
+      { id: 'hard', label: 'Тяжело' },
+      { id: 'neutral', label: 'Ровно' },
+      { id: 'good', label: 'Хорошо' },
+      { id: 'energy', label: 'Прилив сил' }
+    ];
+
+    // =========================
+    // Demo Seed & State Storage
+    // =========================
+    function createDemoSeed() {
+      const ins1 = 'ins_demo_1';
+      const ins2 = 'ins_demo_2';
+      const ins3 = 'ins_demo_3';
+      const pr1 = 'pr_demo_1';
+      const pr2 = 'pr_demo_2';
+      const pr3 = 'pr_demo_3';
+      const idea1 = 'idea_demo_1';
+      const idea2 = 'idea_demo_2';
+
+      const logs = {};
+      [1, 2, 3, 5, 6, 8].forEach((ago, idx) => {
+        const d = offsetDateStr(ago);
+        logs[`${pr1}_${d}`] = {
+          practiceId: pr1,
+          date: d,
+          status: idx === 3 ? 'partial' : 'done',
+          mood: idx % 2 === 0 ? 'good' : 'energy',
+          note: ago === 1 ? 'Выписала три мысли перед сном — голова сразу стала тише.' : ''
+        };
+      });
+      logs[`${pr1}_${offsetDateStr(4)}`] = {
+        practiceId: pr1,
+        date: offsetDateStr(4),
+        status: 'pause',
+        mood: 'neutral',
+        note: 'Поздно вернулись, решила просто лечь спать'
+      };
+
+      [1, 3, 5, 9].forEach((ago) => {
+        const d = offsetDateStr(ago);
+        logs[`${pr2}_${d}`] = { practiceId: pr2, date: d, status: 'done', mood: 'good', note: '' };
+      });
+
+      [2, 4, 6, 7, 10, 11, 12, 13].forEach((ago) => {
+        const d = offsetDateStr(ago);
+        logs[`${pr3}_${d}`] = { practiceId: pr3, date: d, status: 'done', mood: 'energy', note: '' };
+      });
+
+      return {
+        onboarded: false,
+        userPrefs: {
+          tags: ['Спокойствие', 'Мышление', 'Энергия и тело', 'Обучение'],
+          reminder: 'evening',
+          seenPlusTip: false
+        },
+        insights: [
+          {
+            id: ins1,
+            essence: 'Тревога часто растёт не от объёма задач, а от того, что они крутятся в голове без границ. Бумага снимает с мозга обязанность всё удерживать.',
+            details: 'Как только незавершённая мысль записана, внутреннее напряжение заметно падает — особенно перед сном.',
+            sourceType: 'Книга',
+            sourceTitle: 'Порядок в голове',
+            tags: ['Спокойствие', 'Мышление'],
+            createdAt: offsetDateStr(12)
+          },
+          {
+            id: ins2,
+            essence: 'Настоящее обучение начинается в момент, когда пересказываешь прочитанное тремя своими предложениями, а не просто выделяешь цитаты.',
+            details: 'Если не получается объяснить суть коротко — значит, мысль ещё не присвоена.',
+            sourceType: 'Видео / подкаст',
+            sourceTitle: 'Лекция про активное чтение',
+            tags: ['Обучение', 'Мышление'],
+            createdAt: offsetDateStr(8)
+          },
+          {
+            id: ins3,
+            essence: 'Первые 15 минут после пробуждения без экрана задают гораздо более спокойный темп всему дню, чем идеальный список дел.',
+            details: '',
+            sourceType: 'Личный опыт',
+            sourceTitle: 'Наблюдение за последнюю неделю',
+            tags: ['Энергия и тело', 'Спокойствие'],
+            createdAt: offsetDateStr(16)
+          }
+        ],
+        practices: [
+          {
+            id: pr1,
+            title: 'Вечерняя выгрузка мыслей',
+            steps: 'За 20 минут до сна выписать 3–5 строк: что крутится в голове и что можно спокойно отложить на завтра.',
+            hypothesis: 'Проверить, станет ли легче засыпать без прокручивания списков дел.',
+            rhythm: 'Ежедневно',
+            sprintDays: 14,
+            status: 'active',
+            tags: ['Спокойствие', 'Мышление'],
+            sourceId: ins1,
+            sourceKind: 'insight',
+            createdAt: offsetDateStr(10)
+          },
+          {
+            id: pr2,
+            title: '10 минут чтения + 1 свой инсайт',
+            steps: 'Почитать книгу или статью без телефона рядом, а в конце записать ровно одну мысль своими словами.',
+            hypothesis: 'Меньше поглощать «фоном» и реально запоминать то, что изучаю.',
+            rhythm: '3–4 раза в неделю',
+            sprintDays: 21,
+            status: 'active',
+            tags: ['Обучение'],
+            sourceId: ins2,
+            sourceKind: 'insight',
+            createdAt: offsetDateStr(7)
+          },
+          {
+            id: pr3,
+            title: 'Утро без экрана первые 15 минут',
+            steps: 'Не открывать мессенджеры и ленту сразу после пробуждения — сначала вода, тишина и пару глубоких вдохов.',
+            hypothesis: 'Убрать утреннюю суету и чувство спешки с первой минуты.',
+            rhythm: 'Ежедневно',
+            sprintDays: 14,
+            status: 'works',
+            tags: ['Энергия и тело', 'Спокойствие'],
+            sourceId: ins3,
+            sourceKind: 'insight',
+            createdAt: offsetDateStr(15)
+          }
+        ],
+        logs,
+        results: [
+          {
+            id: 'res_demo_1',
+            practiceId: pr3,
+            text: 'Утро действительно ощущается длиннее и спокойнее. Даже если день плотный, внутри меньше спешки — оставляю эту практику насовсем.',
+            verdict: 'works',
+            date: offsetDateStr(3),
+            completionCount: 8
+          },
+          {
+            id: 'res_demo_2',
+            practiceId: pr2,
+            text: 'Когда знаю, что в конце запишу один инсайт, читаю намного внимательнее. Пока тестирую, в какое время дня удобнее.',
+            verdict: 'unclear',
+            date: offsetDateStr(2),
+            completionCount: 4
+          }
+        ],
+        ideas: [
+          {
+            id: idea1,
+            title: 'Воскресная прогулка с аудиозаметками вместо подкаста',
+            notes: 'Попробовать 20 минут просто идти и наговаривать свои мысли, а не слушать чужие.',
+            status: 'draft',
+            tags: ['Мышление', 'Творчество'],
+            sourceId: null,
+            sourceKind: null,
+            createdAt: offsetDateStr(4)
+          },
+          {
+            id: idea2,
+            title: 'Личная библиотека «что помогает при усталости»',
+            notes: 'Собрать 5 коротких практик восстановления на 5–10 минут, когда нет сил на полноценный отдых.',
+            status: 'focus',
+            tags: ['Энергия и тело', 'Спокойствие'],
+            sourceId: ins3,
+            sourceKind: 'insight',
+            createdAt: offsetDateStr(6)
+          }
+        ]
+      };
+    }
+
+    function createCleanState() {
+      return {
+        onboarded: false,
+        userPrefs: {
+          tags: ['Энергия и тело', 'Мышление', 'Спокойствие'],
+          reminder: 'evening',
+          seenPlusTip: false
+        },
+        insights: [],
+        practices: [],
+        logs: {},
+        results: [],
+        ideas: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (
+            parsed &&
+            typeof parsed === 'object' &&
+            Array.isArray(parsed.insights) &&
+            Array.isArray(parsed.practices) &&
+            Array.isArray(parsed.results) &&
+            Array.isArray(parsed.ideas) &&
+            parsed.logs &&
+            parsed.userPrefs
+          ) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return createDemoSeed();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+
+    const ui = {
+      tab: 'today',
+      echoIndex: 0,
+      expandedLogKey: null,
+      nudgePracticeId: null,
+      practicesFilter: 'active',
+      kbFilter: 'all',
+      kbTag: 'all',
+      kbSearch: '',
+      overviewTag: 'all',
+      overviewVerdict: 'all',
+      detailPracticeId: null,
+      detailTab: 'essence',
+      sheet: null,
+      sheetDraft: {},
+      sheetShowOptional: false,
+      toast: null,
+      obStep: 0,
+      obTags: ['Спокойствие', 'Мышление', 'Энергия и тело'],
+      obEntryKind: 'practice',
+      obInsightText: '',
+      obInsightSource: '',
+      obPracticeTitle: '',
+      obPracticeSteps: '',
+      obKeepDemo: true,
+      obReminder: 'evening'
+    };
+
+    // =========================
+    // Voice Recording Engine
+    // =========================
+    const voiceRec = {
+      isRecording: false,
+      mediaRecorder: null,
+      stream: null,
+      chunks: [],
+      startedAt: 0,
+      timerId: null,
+      draftBlob: null,
+      draftUrl: null,
+      draftDuration: 0
+    };
+
+    function getBestAudioMimeType() {
+      if (typeof MediaRecorder === 'undefined') return '';
+      const types = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
+      for (const t of types) {
+        if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) return t;
+      }
+      return '';
+    }
+
+    async function startVoiceRecording() {
+      stopDictation();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+        showToast('Запись голоса доступна по защищённой ссылке HTTPS');
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        clearVoiceDraft();
+
+        const mimeType = getBestAudioMimeType();
+        const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+
+        voiceRec.stream = stream;
+        voiceRec.mediaRecorder = recorder;
+        voiceRec.chunks = [];
+        voiceRec.startedAt = Date.now();
+        voiceRec.isRecording = true;
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) voiceRec.chunks.push(e.data);
+        };
+
+        recorder.onstop = () => {
+          const duration = Math.max(1, Math.round((Date.now() - voiceRec.startedAt) / 1000));
+          const finalType = recorder.mimeType || mimeType || 'audio/mp4';
+          const blob = new Blob(voiceRec.chunks, { type: finalType });
+
+          if (voiceRec.stream) {
+            voiceRec.stream.getTracks().forEach(t => t.stop());
+            voiceRec.stream = null;
+          }
+          clearInterval(voiceRec.timerId);
+          voiceRec.timerId = null;
+          voiceRec.isRecording = false;
+          voiceRec.mediaRecorder = null;
+
+          if (blob.size > 0 && ui.sheet) {
+            voiceRec.draftBlob = blob;
+            voiceRec.draftUrl = URL.createObjectURL(blob);
+            voiceRec.draftDuration = duration;
+          }
+          render();
+        };
+
+        recorder.start();
+        render();
+
+        voiceRec.timerId = setInterval(() => {
+          const sec = Math.floor((Date.now() - voiceRec.startedAt) / 1000);
+          const el = document.getElementById('voice-rec-timer');
+          if (el) el.textContent = formatDuration(sec);
+        }, 400);
+      } catch (err) {
+        voiceRec.isRecording = false;
+        showToast('Не удалось включить микрофон — проверьте разрешение в браузере');
+        render();
+      }
+    }
+
+    function stopVoiceRecording() {
+      if (voiceRec.mediaRecorder && voiceRec.isRecording) {
+        try {
+          voiceRec.mediaRecorder.stop();
+        } catch (e) {
+          cleanupVoiceHardware();
+          render();
+        }
+      }
+    }
+
+    function cleanupVoiceHardware() {
+      clearInterval(voiceRec.timerId);
+      voiceRec.timerId = null;
+      voiceRec.isRecording = false;
+      if (voiceRec.mediaRecorder) {
+        try {
+          voiceRec.mediaRecorder.onstop = null;
+          if (voiceRec.mediaRecorder.state !== 'inactive') voiceRec.mediaRecorder.stop();
+        } catch (e) {}
+        voiceRec.mediaRecorder = null;
+      }
+      if (voiceRec.stream) {
+        voiceRec.stream.getTracks().forEach(t => t.stop());
+        voiceRec.stream = null;
+      }
+    }
+
+    function clearVoiceDraft() {
+      cleanupVoiceHardware();
+      if (voiceRec.draftUrl) {
+        URL.revokeObjectURL(voiceRec.draftUrl);
+      }
+      voiceRec.draftBlob = null;
+      voiceRec.draftUrl = null;
+      voiceRec.draftDuration = 0;
+    }
+
+    function removeVoiceDraft() {
+      clearVoiceDraft();
+      render();
+    }
+
+    // =========================
+    // Speech-to-Text Dictation
+    // =========================
+    const dictation = {
+      activeField: null,
+      recognition: null,
+      interimText: ''
+    };
+
+    function toggleDictation(fieldName) {
+      if (dictation.activeField === fieldName) {
+        stopDictation();
+        return;
+      }
+
+      stopDictation();
+      if (voiceRec.isRecording) stopVoiceRecording();
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast('В этом браузере диктовка недоступна — можно нажать микрофон на клавиатуре');
+        return;
+      }
+
+      try {
+        const rec = new SR();
+        rec.lang = 'ru-RU';
+        rec.interimResults = true;
+        rec.continuous = false;
+
+        const baseText = (ui.sheetDraft[fieldName] || '').trim();
+        let committedFinal = '';
+        let latestInterim = '';
+
+        dictation.activeField = fieldName;
+        dictation.recognition = rec;
+        dictation.interimText = '';
+        render();
+
+        rec.onresult = (event) => {
+          let finalPart = '';
+          let interimPart = '';
+          for (let i = 0; i < event.results.length; i++) {
+            const res = event.results[i];
+            if (res.isFinal) finalPart += res[0].transcript + ' ';
+            else interimPart += res[0].transcript + ' ';
+          }
+          committedFinal = finalPart.trim();
+          latestInterim = interimPart.trim();
+
+          const liveText = [baseText, committedFinal, latestInterim].filter(Boolean).join(' ');
+          ui.sheetDraft[fieldName] = [baseText, committedFinal].filter(Boolean).join(' ');
+
+          const inputEl = document.querySelector(`.sheet [name="${fieldName}"]`);
+          if (inputEl) inputEl.value = liveText;
+
+          const statusEl = document.getElementById(`dictation-status-${fieldName}`);
+          if (statusEl) {
+            statusEl.innerHTML = `<span class="pulse-dot"></span><span>${latestInterim ? esc(latestInterim) : 'Слушаю... говорите спокойно'}</span>`;
+          }
+        };
+
+        rec.onerror = (e) => {
+          if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+            showToast('Разрешите доступ к микрофону для диктовки');
+          } else if (e.error === 'no-speech') {
+            showToast('Речь не услышана — попробуйте ещё раз');
+          }
+        };
+
+        rec.onend = () => {
+          if (!committedFinal && latestInterim) {
+            ui.sheetDraft[fieldName] = [baseText, latestInterim].filter(Boolean).join(' ');
+          }
+          dictation.activeField = null;
+          dictation.recognition = null;
+          dictation.interimText = '';
+          render();
+        };
+
+        rec.start();
+      } catch (err) {
+        dictation.activeField = null;
+        dictation.recognition = null;
+        showToast('Не удалось запустить диктовку — используйте микрофон на клавиатуре');
+        render();
+      }
+    }
+
+    function stopDictation() {
+      if (dictation.recognition) {
+        try {
+          dictation.recognition.stop();
+        } catch (e) {}
+      }
+      dictation.activeField = null;
+      dictation.recognition = null;
+      dictation.interimText = '';
+    }
+
+    // =========================
+    // Toast & Computed Helpers
+    // =========================
+    let toastTimer = null;
+    function showToast(msg) {
+      ui.toast = msg;
+      render();
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        ui.toast = null;
+        render();
+      }, 2800);
+    }
+
+    function getPracticeCompletionCount(practiceId) {
+      return Object.values(state.logs).filter(
+        l => l.practiceId === practiceId && (l.status === 'done' || l.status === 'partial')
+      ).length;
+    }
+
+    function getPracticeResults(practiceId) {
+      return state.results
+        .filter(r => r.practiceId === practiceId)
+        .sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    function getAllTags() {
+      const set = new Set(state.userPrefs.tags || []);
+      state.insights.forEach(i => (i.tags || []).forEach(t => set.add(t)));
+      state.practices.forEach(p => (p.tags || []).forEach(t => set.add(t)));
+      state.ideas.forEach(i => (i.tags || []).forEach(t => set.add(t)));
+      return Array.from(set);
+    }
+
+    function getEchoItems() {
+      const list = [];
+      state.insights.forEach(i => {
+        list.push({
+          kind: 'Инсайт из архива',
+          date: i.createdAt,
+          text: i.essence,
+          audioId: i.audioId || null,
+          audioDuration: i.audioDuration || 0,
+          meta: i.sourceTitle ? `${i.sourceType || 'Источник'}: ${i.sourceTitle}` : (i.tags?.[0] || '')
+        });
+      });
+      state.results.filter(r => r.verdict === 'works').forEach(r => {
+        const pr = state.practices.find(p => p.id === r.practiceId);
+        list.push({
+          kind: 'То, что сработало',
+          date: r.date,
+          text: r.text,
+          audioId: null,
+          audioDuration: 0,
+          meta: pr ? `Практика «${pr.title}»` : 'Личное наблюдение'
+        });
+      });
+      return list;
+    }
+
+    function getLinkedPracticeForSource(sourceId) {
+      return state.practices.find(p => p.sourceId === sourceId);
+    }
+
+    // =========================
+    // Practice Tracker Actions
+    // =========================
+    function setPracticeLog(practiceId, dateStr, status) {
+      const key = `${practiceId}_${dateStr}`;
+      const existing = state.logs[key];
+      const prevCount = getPracticeCompletionCount(practiceId);
+
+      if (existing && existing.status === status) {
+        delete state.logs[key];
+        if (ui.expandedLogKey === key) ui.expandedLogKey = null;
+      } else {
+        state.logs[key] = {
+          practiceId,
+          date: dateStr,
+          status,
+          mood: existing ? existing.mood : null,
+          note: existing ? existing.note : ''
+        };
+        ui.expandedLogKey = key;
+
+        const newCount = getPracticeCompletionCount(practiceId);
+        if (
+          dateStr === localDateStr() &&
+          (status === 'done' || status === 'partial') &&
+          newCount > prevCount &&
+          [5, 7, 10, 14, 21, 30].includes(newCount)
+        ) {
+          ui.nudgePracticeId = practiceId;
+        }
+      }
+      saveState();
+      render();
+    }
+
+    function setLogMood(key, moodId) {
+      if (!state.logs[key]) return;
+      state.logs[key].mood = state.logs[key].mood === moodId ? null : moodId;
+      saveState();
+      render();
+    }
+
+    function setLogNote(key, text) {
+      if (!state.logs[key]) return;
+      state.logs[key].note = text;
+      saveState();
+    }
+
+    // =========================
+    // Sheet Open / Close / Drafts
+    // =========================
+    function openSheet(mode = 'menu', prefill = {}) {
+      stopDictation();
+      clearVoiceDraft();
+
+      if (!state.userPrefs.seenPlusTip) {
+        state.userPrefs.seenPlusTip = true;
+        saveState();
+      }
+      ui.sheet = { mode, prefill };
+      ui.sheetDraft = {
+        essence: prefill.essence || '',
+        details: prefill.details || '',
+        sourceType: prefill.sourceType || 'Личный опыт',
+        sourceTitle: prefill.sourceTitle || '',
+        title: prefill.title || '',
+        notes: prefill.notes || '',
+        steps: prefill.steps || '',
+        hypothesis: prefill.hypothesis || '',
+        rhythm: prefill.rhythm || 'Ежедневно',
+        sprintDays: prefill.sprintDays !== undefined ? String(prefill.sprintDays) : '14',
+        practiceId: prefill.practiceId || '',
+        text: prefill.text || '',
+        verdict: prefill.verdict || 'works',
+        tags: Array.isArray(prefill.tags) ? [...prefill.tags] : []
+      };
+      ui.sheetShowOptional = Boolean(prefill.sourceId || prefill.steps || prefill.details || prefill.notes);
+      render();
+      setTimeout(() => {
+        const input = document.querySelector('.sheet [data-autofocus]');
+        if (input && mode !== 'menu') input.focus();
+      }, 60);
+    }
+
+    function closeSheet() {
+      stopDictation();
+      clearVoiceDraft();
+      ui.sheet = null;
+      ui.sheetDraft = {};
+      render();
+    }
+
+    function updateDraft(field, value) {
+      ui.sheetDraft[field] = value;
+    }
+
+    function toggleDraftTagByIdx(idx) {
+      const all = getAllTags();
+      const tag = all[idx];
+      if (!tag) return;
+      const cur = ui.sheetDraft.tags || [];
+      if (cur.includes(tag)) {
+        ui.sheetDraft.tags = cur.filter(t => t !== tag);
+      } else {
+        ui.sheetDraft.tags = [...cur, tag];
+      }
+      render();
+    }
+
+    function insightToPractice(insId) {
+      const ins = state.insights.find(i => i.id === insId);
+      if (!ins) return;
+      openSheet('practice', {
+        sourceId: ins.id,
+        sourceKind: 'insight',
+        hypothesis: ins.essence,
+        tags: ins.tags || []
+      });
+    }
+
+    function insightToIdea(insId) {
+      const ins = state.insights.find(i => i.id === insId);
+      if (!ins) return;
+      openSheet('idea', {
+        sourceId: ins.id,
+        sourceKind: 'insight',
+        notes: 'Из инсайта: ' + ins.essence,
+        tags: ins.tags || []
+      });
+    }
+
+    function ideaToPractice(ideaId) {
+      const idea = state.ideas.find(i => i.id === ideaId);
+      if (!idea) return;
+      openSheet('practice', {
+        sourceId: idea.id,
+        sourceKind: 'idea',
+        title: idea.title,
+        steps: idea.notes || '',
+        tags: idea.tags || []
+      });
+    }
+
+    function resultToInsight(resId) {
+      const res = state.results.find(r => r.id === resId);
+      if (!res) return;
+      const pr = state.practices.find(p => p.id === res.practiceId);
+      openSheet('insight', {
+        essence: res.text,
+        sourceTitle: pr ? `Из практики «${pr.title}»` : 'Личное наблюдение',
+        tags: pr ? (pr.tags || []) : []
+      });
+    }
+
+    function resultToIdea(resId) {
+      const res = state.results.find(r => r.id === resId);
+      if (!res) return;
+      const pr = state.practices.find(p => p.id === res.practiceId);
+      openSheet('idea', {
+        notes: res.text,
+        sourceId: res.id,
+        sourceKind: 'result',
+        tags: pr ? (pr.tags || []) : []
+      });
+    }
+
+    // =========================
+    // Form Submissions
+    // =========================
+    async function commitDraftAudio() {
+      if (!voiceRec.draftBlob) return { audioId: null, audioDuration: 0 };
+      const audioId = uid('aud');
+      const duration = voiceRec.draftDuration || 1;
+      try {
+        await saveAudioBlob(audioId, voiceRec.draftBlob);
+        if (voiceRec.draftUrl) {
+          audioUrlCache[audioId] = voiceRec.draftUrl;
+        }
+        voiceRec.draftBlob = null;
+        voiceRec.draftUrl = null;
+        voiceRec.draftDuration = 0;
+        return { audioId, audioDuration: duration };
+      } catch (e) {
+        showToast('Не удалось сохранить аудиозапись в память браузера');
+        return { audioId: null, audioDuration: 0 };
+      }
+    }
+
+    async function submitInsight(e) {
+      e.preventDefault();
+      stopDictation();
+      if (voiceRec.isRecording) {
+        showToast('Сначала остановите запись голоса');
+        return;
+      }
+
+      const rawEssence = (ui.sheetDraft.essence || '').trim();
+      if (!rawEssence && !voiceRec.draftBlob) {
+        showToast('Напишите мысль, надиктуйте её или запишите голосовую заметку');
+        return;
+      }
+
+      const { audioId, audioDuration } = await commitDraftAudio();
+      const essence = rawEssence || `Голосовой инсайт (${formatDuration(audioDuration)})`;
+
+      state.insights.unshift({
+        id: uid('ins'),
+        essence,
+        details: (ui.sheetDraft.details || '').trim(),
+        sourceType: ui.sheetDraft.sourceType || 'Личный опыт',
+        sourceTitle: (ui.sheetDraft.sourceTitle || '').trim(),
+        tags: [...(ui.sheetDraft.tags || [])],
+        audioId,
+        audioDuration,
+        createdAt: localDateStr()
+      });
+      saveState();
+      closeSheet();
+      showToast(audioId ? 'Инсайт с голосовой заметкой сохранён' : 'Инсайт сохранён в Базу знаний');
+    }
+
+    async function submitIdea(e) {
+      e.preventDefault();
+      stopDictation();
+      if (voiceRec.isRecording) {
+        showToast('Сначала остановите запись голоса');
+        return;
+      }
+
+      const rawTitle = (ui.sheetDraft.title || '').trim();
+      if (!rawTitle && !voiceRec.draftBlob) {
+        showToast('Запишите идею текстом или голосом');
+        return;
+      }
+
+      const { audioId, audioDuration } = await commitDraftAudio();
+      const title = rawTitle || `Голосовая идея (${formatDuration(audioDuration)})`;
+      const pre = ui.sheet?.prefill || {};
+
+      state.ideas.unshift({
+        id: uid('idea'),
+        title,
+        notes: (ui.sheetDraft.notes || '').trim(),
+        status: 'draft',
+        tags: [...(ui.sheetDraft.tags || [])],
+        sourceId: pre.sourceId || null,
+        sourceKind: pre.sourceKind || null,
+        audioId,
+        audioDuration,
+        createdAt: localDateStr()
+      });
+      saveState();
+      closeSheet();
+      showToast(audioId ? 'Голосовая идея добавлена в копилку' : 'Идея добавлена в копилку');
+    }
+
+    function submitPractice(e) {
+      e.preventDefault();
+      stopDictation();
+      const title = (ui.sheetDraft.title || '').trim();
+      if (!title) {
+        showToast('Укажите название практики');
+        return;
+      }
+
+      const pre = ui.sheet?.prefill || {};
+      state.practices.unshift({
+        id: uid('pr'),
+        title,
+        steps: (ui.sheetDraft.steps || '').trim(),
+        hypothesis: (ui.sheetDraft.hypothesis || '').trim(),
+        rhythm: ui.sheetDraft.rhythm || 'Ежедневно',
+        sprintDays: Number(ui.sheetDraft.sprintDays || 14),
+        status: 'active',
+        tags: [...(ui.sheetDraft.tags || [])],
+        sourceId: pre.sourceId || null,
+        sourceKind: pre.sourceKind || null,
+        createdAt: localDateStr()
+      });
+
+      if (pre.sourceKind === 'idea' && pre.sourceId) {
+        const idea = state.ideas.find(i => i.id === pre.sourceId);
+        if (idea && idea.status === 'draft') idea.status = 'focus';
+      }
+
+      saveState();
+      closeSheet();
+      showToast('Практика добавлена на экран «Сегодня»');
+    }
+
+    function submitResult(e) {
+      e.preventDefault();
+      stopDictation();
+      const text = (ui.sheetDraft.text || '').trim();
+      if (!text) {
+        showToast('Запишите или надиктуйте наблюдение');
+        return;
+      }
+
+      const practiceId = ui.sheetDraft.practiceId || '';
+      const verdict = ui.sheetDraft.verdict || 'works';
+      const completionCount = practiceId ? getPracticeCompletionCount(practiceId) : null;
+
+      state.results.unshift({
+        id: uid('res'),
+        practiceId: practiceId || null,
+        text,
+        verdict,
+        date: localDateStr(),
+        completionCount
+      });
+
+      if (ui.nudgePracticeId === practiceId) ui.nudgePracticeId = null;
+
+      saveState();
+      closeSheet();
+      showToast('Наблюдение сохранено');
+    }
+
+    function updatePracticeStatus(practiceId, newStatus) {
+      const p = state.practices.find(item => item.id === practiceId);
+      if (!p) return;
+      p.status = newStatus;
+      saveState();
+      render();
+      showToast(`Статус обновлён: ${PRACTICE_STATUS_LABELS[newStatus]}`);
+    }
+
+    function cycleIdeaStatus(ideaId) {
+      const idea = state.ideas.find(i => i.id === ideaId);
+      if (!idea) return;
+      const order = ['draft', 'focus', 'done', 'archived'];
+      idea.status = order[(order.indexOf(idea.status) + 1) % order.length];
+      saveState();
+      render();
+    }
+
+    function exportDataJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `list-backup-${localDateStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Текстовые записи сохранены в JSON');
+    }
+
+    function resetDemo() {
+      state = createDemoSeed();
+      state.onboarded = true;
+      state.userPrefs.seenPlusTip = true;
+      saveState();
+      ui.detailPracticeId = null;
+      ui.tab = 'today';
+      render();
+      showToast('Загружены демо-данные');
+    }
+
+    function replayOnboarding() {
+      state.onboarded = false;
+      ui.obStep = 0;
+      ui.detailPracticeId = null;
+      saveState();
+      render();
+    }
+
+    function toggleObTagByIdx(idx) {
+      const tag = DEFAULT_SPHERES[idx];
+      if (!tag) return;
+      if (ui.obTags.includes(tag)) {
+        ui.obTags = ui.obTags.filter(t => t !== tag);
+      } else {
+        ui.obTags.push(tag);
+      }
+      render();
+    }
+
+    function selectObPreset(idx) {
+      const p = OB_PRESETS[idx];
+      if (!p) return;
+      ui.obPracticeTitle = p.title;
+      ui.obPracticeSteps = p.steps;
+      render();
+    }
+
+    function setKbTagByIdx(idx) {
+      const all = getAllTags();
+      ui.kbTag = idx === -1 ? 'all' : (all[idx] || 'all');
+      render();
+    }
+
+    function setOverviewTagByIdx(idx) {
+      const all = getAllTags();
+      ui.overviewTag = idx === -1 ? 'all' : (all[idx] || 'all');
+      render();
+    }
+
+    function finishOnboarding(skipWithDemo = false) {
+      if (skipWithDemo) {
+        state = createDemoSeed();
+        state.onboarded = true;
+        state.userPrefs.seenPlusTip = false;
+        saveState();
+        ui.tab = 'today';
+        render();
+        return;
+      }
+
+      state = ui.obKeepDemo ? createDemoSeed() : createCleanState();
+      state.onboarded = true;
+      state.userPrefs = {
+        tags: ui.obTags.length ? ui.obTags : ['Спокойствие', 'Мышление', 'Энергия и тело'],
+        reminder: ui.obReminder,
+        seenPlusTip: false
+      };
+
+      if (ui.obEntryKind === 'insight' && ui.obInsightText.trim()) {
+        state.insights.unshift({
+          id: uid('ins'),
+          essence: ui.obInsightText.trim(),
+          details: '',
+          sourceType: 'Личный опыт',
+          sourceTitle: ui.obInsightSource.trim(),
+          tags: [state.userPrefs.tags[0]],
+          createdAt: localDateStr()
+        });
+      } else if (ui.obEntryKind === 'practice' && ui.obPracticeTitle.trim()) {
+        state.practices.unshift({
+          id: uid('pr'),
+          title: ui.obPracticeTitle.trim(),
+          steps: ui.obPracticeSteps.trim() || 'Короткая регулярная практика в своём темпе.',
+          hypothesis: 'Понаблюдать, как это отразится на состоянии за ближайшую неделю.',
+          rhythm: 'Ежедневно',
+          sprintDays: 14,
+          status: 'active',
+          tags: [state.userPrefs.tags[0]],
+          sourceId: null,
+          sourceKind: null,
+          createdAt: localDateStr()
+        });
+      }
+
+      saveState();
+      ui.tab = 'today';
+      render();
+    }
+
+    // =========================
+    // Shared UI Helpers
+    // =========================
+    function renderVoicePlayerHtml(audioId, duration) {
+      if (!audioId) return '';
+      return `
+        <div class="voice-player-card">
+          <div class="voice-player-header">
+            <span class="row-gap">${ICONS.mic} Голосовая заметка</span>
+            ${duration ? `<span>${formatDuration(duration)}</span>` : ''}
+          </div>
+          <audio class="voice-audio-el" controls playsinline preload="metadata" data-audio-id="${esc(audioId)}"></audio>
+        </div>
+      `;
+    }
+
+    function renderDictateBtn(fieldName) {
+      const isListening = dictation.activeField === fieldName;
+      return `
+        <button type="button" class="dictate-btn ${isListening ? 'listening' : ''}" onclick="toggleDictation('${fieldName}')">
+          ${isListening ? `<span class="pulse-dot"></span> Стоп` : `${ICONS.mic} Надиктовать`}
+        </button>
+      `;
+    }
+
+    function renderDictationStatus(fieldName) {
+      if (dictation.activeField !== fieldName) return '';
+      return `
+        <div class="dictation-status" id="dictation-status-${fieldName}">
+          <span class="pulse-dot"></span>
+          <span>Слушаю... говорите спокойно</span>
+        </div>
+      `;
+    }
+
+    function renderVoiceRecorderBox() {
+      if (voiceRec.isRecording) {
+        return `
+          <div class="voice-recorder-box recording">
+            <div class="row-between">
+              <div class="row-gap" style="font-size:13.5px; font-weight:600; color:#9A6436;">
+                <span class="pulse-dot"></span>
+                <span>Идёт запись</span>
+                <span id="voice-rec-timer" style="font-variant-numeric: tabular-nums;">0:00</span>
+              </div>
+              <button type="button" class="btn btn-ochre btn-sm" onclick="stopVoiceRecording()">
+                ${ICONS.stop} Остановить
+              </button>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted);">Говорите в своём темпе — аудио прикрепится к этой карточке.</div>
+          </div>
+        `;
+      }
+
+      if (voiceRec.draftBlob) {
+        return `
+          <div class="voice-recorder-box">
+            <div class="row-between">
+              <span class="row-gap" style="font-size:13px; font-weight:600; color:var(--sage-dark);">
+                ${ICONS.mic} Голосовая записана · ${formatDuration(voiceRec.draftDuration)}
+              </span>
+              <button type="button" class="icon-btn" style="width:30px;height:30px;" title="Удалить аудио" onclick="removeVoiceDraft()">
+                ${ICONS.trash}
+              </button>
+            </div>
+            <audio class="voice-audio-el" controls playsinline data-audio-id="__draft__"></audio>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="voice-recorder-box">
+          <div class="row-between">
+            <div>
+              <div style="font-size:13.5px; font-weight:600; color:var(--text);">Голосовая заметка</div>
+              <div style="font-size:12px; color:var(--text-muted);">Можно записать мысль голосом вместо текста</div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" style="background:var(--surface); border:1px solid var(--border);" onclick="startVoiceRecording()">
+              ${ICONS.mic} Записать
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================
+    // Screens
+    // =========================
+    function renderOnboarding() {
+      const step = ui.obStep;
+      const progress = `
+        <div class="ob-progress">
+          ${[0, 1, 2, 3].map(i => `<div class="ob-bar ${i <= step ? 'filled' : ''}"></div>`).join('')}
+        </div>
+      `;
+
+      let body = '';
+      let footer = '';
+
+      if (step === 0) {
+        body = `
+          <div style="margin-top: 34px;">
+            <div class="ob-logo">${ICONS.leaf}</div>
+            <h1 class="ob-title">Лист</h1>
+            <p class="ob-desc">
+              Личное пространство для мыслей, практик и реальных перемен.
+              Без суеты, сложных папок и чувства вины за паузы.
+            </p>
+            <div class="card-soft mt-4" style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6;">
+              <strong style="color: var(--text); font-weight: 600;">Один простой цикл:</strong><br/>
+              Инсайт → Практика → Мягкий трекер → Результат → Новая идея
+            </div>
+          </div>
+        `;
+        footer = `
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button class="btn btn-primary" onclick="ui.obStep=1; render()">Начать</button>
+            <button class="btn btn-ghost" onclick="finishOnboarding(true)">Сразу открыть с примерами</button>
+          </div>
+        `;
+      } else if (step === 1) {
+        body = `
+          <div style="margin-top: 16px;">
+            <div class="screen-subtitle">Шаг 1 из 3</div>
+            <h2 class="ob-title" style="font-size: 25px;">Над чем сейчас интереснее всего работать?</h2>
+            <p class="ob-desc" style="font-size: 14.5px; margin-bottom: 18px;">
+              Выберите 2–3 сферы — они сразу настроят теги в вашей Базе знаний.
+            </p>
+            <div class="chip-row">
+              ${DEFAULT_SPHERES.map((tag, idx) => {
+                const active = ui.obTags.includes(tag);
+                return `<button class="chip ${active ? 'active' : ''}" style="padding: 9px 14px; font-size: 14px;" onclick="toggleObTagByIdx(${idx})">${esc(tag)}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        footer = `
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-primary" onclick="ui.obStep=2; render()">Продолжить</button>
+            <button class="btn btn-ghost" onclick="ui.obStep=2; render()">Пропустить</button>
+          </div>
+        `;
+      } else if (step === 2) {
+        body = `
+          <div style="margin-top: 12px;">
+            <div class="screen-subtitle">Шаг 2 из 3</div>
+            <h2 class="ob-title" style="font-size: 24px;">Первая живая запись</h2>
+            <p class="ob-desc" style="font-size: 14px; margin-bottom: 14px;">
+              Чтобы на главном экране сразу было уютно, выберите, с чего хотите начать.
+            </p>
+            <div class="segmented" style="margin-bottom: 14px;">
+              <button class="${ui.obEntryKind === 'practice' ? 'active' : ''}" onclick="ui.obEntryKind='practice'; render()">Взять практику</button>
+              <button class="${ui.obEntryKind === 'insight' ? 'active' : ''}" onclick="ui.obEntryKind='insight'; render()">Сохранить инсайт</button>
+            </div>
+
+            ${ui.obEntryKind === 'practice' ? `
+              <div class="form-group">
+                <input class="input" placeholder="Своя практика (например, 15 минут прогулки)..." value="${esc(ui.obPracticeTitle)}" oninput="ui.obPracticeTitle=this.value" />
+              </div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">Или выберите готовый мягкий старт:</div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                ${OB_PRESETS.map((p, idx) => `
+                  <button class="preset-card ${ui.obPracticeTitle === p.title ? 'selected' : ''}" onclick="selectObPreset(${idx})">
+                    <div style="font-weight:600; font-size:14px;">${esc(p.title)}</div>
+                    <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">${esc(p.steps)}</div>
+                  </button>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="form-group">
+                <textarea class="textarea" placeholder="Мысль из книги, разговора или сегодняшнего дня, которая недавно зацепила..." oninput="ui.obInsightText=this.value">${esc(ui.obInsightText)}</textarea>
+              </div>
+              <div class="form-group">
+                <input class="input" placeholder="Источник (опционально)" value="${esc(ui.obInsightSource)}" oninput="ui.obInsightSource=this.value" />
+              </div>
+            `}
+
+            <label style="display:flex; align-items:flex-start; gap:10px; margin-top:14px; font-size:13px; color:var(--text-muted); cursor:pointer;">
+              <input type="checkbox" ${ui.obKeepDemo ? 'checked' : ''} onchange="ui.obKeepDemo=this.checked" style="margin-top:3px; accent-color: var(--sage);" />
+              <span>Добавить пару примеров записей, чтобы сразу увидеть, как работают связи и календарь</span>
+            </label>
+          </div>
+        `;
+        footer = `
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-secondary" onclick="ui.obStep=1; render()">Назад</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="ui.obStep=3; render()">Дальше</button>
+          </div>
+        `;
+      } else {
+        const rhythms = [
+          { id: 'morning', title: 'Утром', sub: 'Короткая настройка на практики дня' },
+          { id: 'evening', title: 'Вечером', sub: 'Спокойно отметить день и выгрузить мысли' },
+          { id: 'none', title: 'Без напоминаний', sub: 'Захожу сам(а), когда есть отклик' }
+        ];
+        body = `
+          <div style="margin-top: 16px;">
+            <div class="screen-subtitle">Шаг 3 из 3</div>
+            <h2 class="ob-title" style="font-size: 25px;">Напоминать мягко заглядывать сюда?</h2>
+            <p class="ob-desc" style="font-size: 14.5px; margin-bottom: 18px;">
+              Это можно изменить в любой момент — никаких навязчивых уведомлений.
+            </p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${rhythms.map(r => `
+                <button class="preset-card ${ui.obReminder === r.id ? 'selected' : ''}" onclick="ui.obReminder='${r.id}'; render()">
+                  <div style="font-weight:600; font-size:15px;">${r.title}</div>
+                  <div style="font-size:13px; color:var(--text-muted); margin-top:2px;">${r.sub}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        footer = `
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-secondary" onclick="ui.obStep=2; render()">Назад</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="finishOnboarding(false)">Открыть пространство</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="onboarding">
+          <div>
+            ${progress}
+            ${body}
+          </div>
+          <div>${footer}</div>
+        </div>
+      `;
+    }
+
+    function renderToday() {
+      const today = localDateStr();
+      const activePractices = state.practices.filter(p => p.status === 'active');
+      const echoes = getEchoItems();
+      const echo = echoes.length ? echoes[ui.echoIndex % echoes.length] : null;
+      const recentIdeas = state.ideas.filter(i => i.status !== 'archived').slice(0, 2);
+
+      const doneCount = activePractices.filter(p => {
+        const log = state.logs[`${p.id}_${today}`];
+        return log && (log.status === 'done' || log.status === 'partial');
+      }).length;
+
+      let nudgeHtml = '';
+      if (ui.nudgePracticeId) {
+        const np = state.practices.find(p => p.id === ui.nudgePracticeId);
+        if (np) {
+          const cnt = getPracticeCompletionCount(np.id);
+          nudgeHtml = `
+            <div class="card card-nudge">
+              <div class="row-between">
+                <span class="tag-mini badge-sage">Уже ${pluralRaz(cnt)} в деле</span>
+                <button class="icon-btn" style="width:28px;height:28px;" onclick="ui.nudgePracticeId=null; render()">${ICONS.close}</button>
+              </div>
+              <div style="font-size:14.5px; line-height:1.45;">
+                Практика <strong>«${esc(np.title)}»</strong> уже дала первый опыт. Заметили какие-то сдвиги? Запишите пару строк, пока ощущение свежее.
+              </div>
+              <div>
+                <button class="btn btn-primary btn-sm" onclick="openSheet('result', { practiceId: '${np.id}' })">Записать результат</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <header class="screen-header">
+          <div>
+            <div class="screen-subtitle">${formatRuDateLong()}</div>
+            <h1 class="screen-title">${greetingByHour()}</h1>
+          </div>
+          ${activePractices.length ? `<span class="tag-mini badge-sage">${doneCount} из ${activePractices.length} сегодня</span>` : ''}
+        </header>
+
+        <main class="main-content">
+          ${echo ? `
+            <div class="card card-echo">
+              <div class="row-between" style="margin-bottom:8px;">
+                <span class="row-gap" style="font-size:12px; font-weight:600; color:#9A6436;">
+                  ${ICONS.spark} ${echo.kind} · ${formatRuDateShort(echo.date)}
+                </span>
+                ${echoes.length > 1 ? `
+                  <button class="icon-btn" style="width:28px;height:28px;" title="Другая запись" onclick="ui.echoIndex++; render()">${ICONS.refresh}</button>
+                ` : ''}
+              </div>
+              <p class="serif" style="font-size:15.5px; line-height:1.5; color:var(--text);">«${esc(echo.text)}»</p>
+              ${renderVoicePlayerHtml(echo.audioId, echo.audioDuration)}
+              ${echo.meta ? `<div style="font-size:12px; color:var(--text-muted); margin-top:8px;">${esc(echo.meta)}</div>` : ''}
+            </div>
+          ` : ''}
+
+          ${nudgeHtml}
+
+          <div class="section-label-row">
+            <span class="section-label">Практики на сегодня</span>
+            <button class="link-subtle" onclick="openSheet('practice')">+ Практика</button>
+          </div>
+
+          ${activePractices.length === 0 ? `
+            <div class="card empty-state">
+              На сегодня пока нет активных практик.<br/>
+              Можно добавить одну простую привычку или перевести в тест любой сохранённый инсайт.
+              <div class="mt-3">
+                <button class="btn btn-primary btn-sm" onclick="openSheet('practice')">Добавить практику</button>
+              </div>
+            </div>
+          ` : activePractices.map(p => {
+            const key = `${p.id}_${today}`;
+            const log = state.logs[key];
+            const status = log ? log.status : '';
+            const count = getPracticeCompletionCount(p.id);
+            const showExtra = log && ui.expandedLogKey === key;
+
+            return `
+              <div class="card practice-today ${status ? 'status-' + status : ''}">
+                <div class="practice-header-row" onclick="openPracticeDetail('${p.id}')">
+                  <div>
+                    <div class="practice-title">${esc(p.title)}</div>
+                    <div class="practice-meta">
+                      ${esc(p.rhythm)} · ${count > 0 ? `в деле ${pluralRaz(count)}` : 'новый эксперимент'}
+                    </div>
+                  </div>
+                  <span style="color: var(--text-soft); padding-top:2px;">${ICONS.arrowRight}</span>
+                </div>
+
+                <div class="status-pills">
+                  <button class="status-pill ${status === 'done' ? 'active-done' : ''}" onclick="setPracticeLog('${p.id}', '${today}', 'done')">
+                    <span class="dot"></span> Сделано
+                  </button>
+                  <button class="status-pill ${status === 'partial' ? 'active-partial' : ''}" onclick="setPracticeLog('${p.id}', '${today}', 'partial')">
+                    <span class="dot"></span> Частично
+                  </button>
+                  <button class="status-pill ${status === 'pause' ? 'active-pause' : ''}" onclick="setPracticeLog('${p.id}', '${today}', 'pause')">
+                    <span class="dot"></span> Пауза
+                  </button>
+                </div>
+
+                ${showExtra ? `
+                  <div class="log-extra">
+                    <div class="mood-row">
+                      <span class="mood-label">Состояние после:</span>
+                      <div class="mood-btns">
+                        ${MOODS.map(m => `
+                          <button class="mood-btn ${log.mood === m.id ? 'selected' : ''}" onclick="setLogMood('${key}', '${m.id}')">${m.label}</button>
+                        `).join('')}
+                      </div>
+                    </div>
+                    <input class="inline-note-input" placeholder="Короткая заметка про сегодня (по желанию)..." value="${esc(log.note || '')}" oninput="setLogNote('${key}', this.value)" />
+                  </div>
+                ` : (log && (log.mood || log.note) ? `
+                  <div style="font-size:12.5px; color:var(--text-muted); cursor:pointer;" onclick="ui.expandedLogKey='${key}'; render()">
+                    ${log.mood ? `<span>Состояние: ${MOODS.find(m=>m.id===log.mood)?.label}</span>` : ''}
+                    ${log.note ? ` · «${esc(log.note)}»` : ''}
+                  </div>
+                ` : '')}
+              </div>
+            `;
+          }).join('')}
+
+          ${recentIdeas.length ? `
+            <div class="section-label-row" style="margin-top:8px;">
+              <span class="section-label">Копилка идей</span>
+              <button class="link-subtle" onclick="ui.tab='kb'; ui.kbFilter='ideas'; render()">Все идеи</button>
+            </div>
+            <div class="card-soft" style="display:flex; flex-direction:column; gap:10px;">
+              ${recentIdeas.map(idea => `
+                <div class="row-between" style="cursor:pointer;" onclick="ui.tab='kb'; ui.kbFilter='ideas'; render()">
+                  <div class="row-gap" style="font-size:14px; font-weight:500;">
+                    ${idea.audioId ? `<span style="color:var(--sage); display:inline-flex;">${ICONS.mic}</span>` : ''}
+                    <span>${esc(idea.title)}</span>
+                  </div>
+                  <span class="tag-mini ${idea.status === 'focus' ? 'badge-ochre' : 'badge-sand'}">${IDEA_STATUS_LABELS[idea.status]}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </main>
+      `;
+    }
+
+    function renderPractices() {
+      const filtered = state.practices.filter(p => {
+        if (ui.practicesFilter === 'active') return p.status === 'active';
+        if (ui.practicesFilter === 'paused') return p.status === 'paused';
+        return p.status === 'works' || p.status === 'archived';
+      });
+
+      return `
+        <header class="screen-header">
+          <div>
+            <div class="screen-subtitle">Живые эксперименты</div>
+            <h1 class="screen-title">Практики</h1>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openSheet('practice')">+ Новая</button>
+        </header>
+
+        <main class="main-content">
+          <div class="segmented">
+            <button class="${ui.practicesFilter === 'active' ? 'active' : ''}" onclick="ui.practicesFilter='active'; render()">Активные</button>
+            <button class="${ui.practicesFilter === 'paused' ? 'active' : ''}" onclick="ui.practicesFilter='paused'; render()">На паузе</button>
+            <button class="${ui.practicesFilter === 'finished' ? 'active' : ''}" onclick="ui.practicesFilter='finished'; render()">Завершённые</button>
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="card empty-state">
+              В этом разделе пока пусто.<br/>
+              Практики помогают проверять идеи на себе, не превращая развитие в гонку.
+            </div>
+          ` : filtered.map(p => {
+            const count = getPracticeCompletionCount(p.id);
+            const res = getPracticeResults(p.id);
+            const lastRes = res[0];
+            return `
+              <div class="card" style="cursor:pointer;" onclick="openPracticeDetail('${p.id}')">
+                <div class="row-between" style="align-items:flex-start;">
+                  <div>
+                    <div class="practice-title">${esc(p.title)}</div>
+                    <div class="practice-meta">${esc(p.rhythm)}${p.sprintDays ? ` · спринт ${p.sprintDays} дн.` : ''}</div>
+                  </div>
+                  <span class="tag-mini ${p.status === 'works' ? 'badge-sage' : p.status === 'active' ? 'badge-ochre' : 'badge-sand'}">
+                    ${PRACTICE_STATUS_LABELS[p.status]}
+                  </span>
+                </div>
+
+                ${p.steps ? `<p style="font-size:13.5px; color:var(--text-muted); margin-top:10px; line-height:1.45;">${esc(p.steps)}</p>` : ''}
+
+                <div class="row-between mt-3" style="padding-top:10px; border-top:1px solid var(--surface-soft); font-size:12.5px; color:var(--text-muted);">
+                  <span>Выполнено: <strong style="color:var(--text);">${pluralRaz(count)}</strong></span>
+                  <span>${lastRes ? `Итог от ${formatRuDateShort(lastRes.date)}` : 'Пока без выводов'}</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </main>
+      `;
+    }
+
+    function openPracticeDetail(id, tab = 'essence') {
+      ui.detailPracticeId = id;
+      ui.detailTab = tab;
+      render();
+    }
+
+    function renderPracticeDetail() {
+      const p = state.practices.find(item => item.id === ui.detailPracticeId);
+      if (!p) return '';
+
+      const count = getPracticeCompletionCount(p.id);
+      const results = getPracticeResults(p.id);
+      const sourceInsight = p.sourceKind === 'insight' ? state.insights.find(i => i.id === p.sourceId) : null;
+      const sourceIdea = p.sourceKind === 'idea' ? state.ideas.find(i => i.id === p.sourceId) : null;
+
+      let tabBody = '';
+
+      if (ui.detailTab === 'essence') {
+        tabBody = `
+          <div class="card">
+            <div class="section-label" style="margin-bottom:8px;">Суть и шаги</div>
+            <p style="font-size:15px; line-height:1.55; white-space:pre-line;">${esc(p.steps || 'Шпаргалка пока не заполнена — можно добавить шаги в любой момент.')}</p>
+            ${p.hypothesis ? `
+              <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--surface-soft);">
+                <div class="section-label" style="margin-bottom:6px;">Гипотеза / Зачем делаю</div>
+                <p style="font-size:14px; color:var(--text-muted);">${esc(p.hypothesis)}</p>
+              </div>
+            ` : ''}
+          </div>
+
+          ${sourceInsight ? `
+            <div class="card-soft">
+              <div class="section-label" style="margin-bottom:6px;">Из инсайта</div>
+              <p class="serif" style="font-size:14.5px; line-height:1.48;">«${esc(sourceInsight.essence)}»</p>
+              ${renderVoicePlayerHtml(sourceInsight.audioId, sourceInsight.audioDuration)}
+              ${sourceInsight.sourceTitle ? `<div style="font-size:12px; color:var(--text-muted); margin-top:6px;">${esc(sourceInsight.sourceType)}: ${esc(sourceInsight.sourceTitle)}</div>` : ''}
+            </div>
+          ` : ''}
+
+          ${sourceIdea ? `
+            <div class="card-soft">
+              <div class="section-label" style="margin-bottom:6px;">Выросла из идеи</div>
+              <div style="font-size:14.5px; font-weight:500;">${esc(sourceIdea.title)}</div>
+              ${renderVoicePlayerHtml(sourceIdea.audioId, sourceIdea.audioDuration)}
+            </div>
+          ` : ''}
+
+          <div class="card">
+            <div class="section-label" style="margin-bottom:10px;">Статус практики</div>
+            <div class="chip-row">
+              ${Object.entries(PRACTICE_STATUS_LABELS).map(([k, label]) => `
+                <button class="chip ${p.status === k ? 'active' : ''}" onclick="updatePracticeStatus('${p.id}', '${k}')">${label}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (ui.detailTab === 'tracker') {
+        const today = localDateStr();
+        const yesterday = offsetDateStr(1);
+        const days = [];
+        for (let i = 27; i >= 0; i--) {
+          const dStr = offsetDateStr(i);
+          const dt = new Date();
+          dt.setDate(dt.getDate() - i);
+          const log = state.logs[`${p.id}_${dStr}`];
+          days.push({
+            dateStr: dStr,
+            dayNum: dt.getDate(),
+            status: log ? log.status : '',
+            isToday: dStr === today,
+            isEditable: dStr === today || dStr === yesterday
+          });
+        }
+
+        const recentLogs = Object.values(state.logs)
+          .filter(l => l.practiceId === p.id)
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .slice(0, 8);
+
+        tabBody = `
+          <div class="card">
+            <div class="row-between">
+              <span class="section-label">Последние 28 дней</span>
+              <span class="tag-mini badge-sage">Всего: ${pluralRaz(count)}</span>
+            </div>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">
+              Нажмите на сегодня или вчера, чтобы переключить отметку.
+            </p>
+            <div class="cal-grid">
+              ${days.map(d => `
+                <div class="cal-cell ${d.status} ${d.isToday ? 'is-today' : ''} ${d.isEditable ? 'clickable' : ''}"
+                  ${d.isEditable ? `onclick="cycleDayLog('${p.id}', '${d.dateStr}')"` : ''}>
+                  ${d.dayNum}
+                </div>
+              `).join('')}
+            </div>
+            <div class="chip-row mt-3" style="font-size:12px; color:var(--text-muted);">
+              <span class="row-gap"><span style="width:10px;height:10px;border-radius:3px;background:var(--sage);display:inline-block;"></span> Сделано</span>
+              <span class="row-gap"><span style="width:10px;height:10px;border-radius:3px;background:var(--sage-soft);border:1px solid var(--sage);display:inline-block;"></span> Частично</span>
+              <span class="row-gap"><span style="width:10px;height:10px;border-radius:3px;background:var(--sand-soft);display:inline-block;"></span> Пауза</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-label" style="margin-bottom:10px;">Журнал отметок</div>
+            ${recentLogs.length === 0 ? `<div style="font-size:13.5px; color:var(--text-muted);">Отметок пока нет — начните в удобный день.</div>` : `
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                ${recentLogs.map(l => `
+                  <div style="padding-bottom:10px; border-bottom:1px solid var(--surface-soft); font-size:13.5px;">
+                    <div class="row-between">
+                      <strong>${formatRuDateShort(l.date)}</strong>
+                      <span class="tag-mini ${l.status==='done'?'badge-sage':l.status==='partial'?'badge-ochre':'badge-sand'}">
+                        ${l.status==='done'?'Сделано':l.status==='partial'?'Частично':'Пауза'}
+                      </span>
+                    </div>
+                    ${l.mood || l.note ? `
+                      <div style="color:var(--text-muted); margin-top:4px; font-size:13px;">
+                        ${l.mood ? `Состояние: ${MOODS.find(m=>m.id===l.mood)?.label}` : ''}
+                        ${l.mood && l.note ? ' · ' : ''}
+                        ${esc(l.note || '')}
+                      </div>
+                    ` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      } else {
+        tabBody = `
+          <button class="btn btn-primary" onclick="openSheet('result', { practiceId: '${p.id}' })">+ Записать наблюдение</button>
+          ${results.length === 0 ? `
+            <div class="card empty-state">
+              Здесь будет копиться история ваших наблюдений: что меняется в состоянии, энергии или мыслях спустя время.
+            </div>
+          ` : results.map(r => `
+            <div class="card">
+              <div class="row-between" style="margin-bottom:8px;">
+                <span style="font-size:12.5px; color:var(--text-muted);">
+                  ${formatRuDateShort(r.date)}${r.completionCount ? ` · после ${pluralRaz(r.completionCount)}` : ''}
+                </span>
+                <span class="tag-mini ${r.verdict==='works'?'badge-sage':r.verdict==='unclear'?'badge-ochre':'badge-sand'}">
+                  ${VERDICT_LABELS[r.verdict]}
+                </span>
+              </div>
+              <p style="font-size:14.5px; line-height:1.5;">${esc(r.text)}</p>
+              <div class="kb-actions">
+                <button class="btn btn-secondary btn-sm" onclick="resultToInsight('${r.id}')">Сохранить как инсайт</button>
+                <button class="btn btn-secondary btn-sm" onclick="resultToIdea('${r.id}')">Новая идея</button>
+              </div>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      return `
+        <div class="detail-view">
+          <div class="detail-topbar">
+            <button class="row-gap" style="font-size:14px; font-weight:600; color:var(--text);" onclick="ui.detailPracticeId=null; render()">
+              ${ICONS.back} Назад
+            </button>
+            <span class="tag-mini ${p.status === 'works' ? 'badge-sage' : 'badge-sand'}">${PRACTICE_STATUS_LABELS[p.status]}</span>
+          </div>
+
+          <div style="padding: 18px 20px 36px; display:flex; flex-direction:column; gap:16px;">
+            <div>
+              <h1 class="serif" style="font-size:24px; font-weight:500; line-height:1.25;">${esc(p.title)}</h1>
+              <div class="chip-row mt-2">
+                <span class="tag-mini badge-sage">${esc(p.rhythm)}</span>
+                ${(p.tags || []).map(t => `<span class="tag-mini">${esc(t)}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="segmented">
+              <button class="${ui.detailTab === 'essence' ? 'active' : ''}" onclick="ui.detailTab='essence'; render()">Суть</button>
+              <button class="${ui.detailTab === 'tracker' ? 'active' : ''}" onclick="ui.detailTab='tracker'; render()">Трекер</button>
+              <button class="${ui.detailTab === 'results' ? 'active' : ''}" onclick="ui.detailTab='results'; render()">Результаты (${results.length})</button>
+            </div>
+
+            ${tabBody}
+          </div>
+        </div>
+      `;
+    }
+
+    function cycleDayLog(practiceId, dateStr) {
+      const key = `${practiceId}_${dateStr}`;
+      const cur = state.logs[key]?.status || '';
+      const nextMap = { '': 'done', done: 'partial', partial: 'pause', pause: '' };
+      const next = nextMap[cur];
+      if (!next) {
+        delete state.logs[key];
+      } else {
+        state.logs[key] = {
+          practiceId,
+          date: dateStr,
+          status: next,
+          mood: state.logs[key]?.mood || null,
+          note: state.logs[key]?.note || ''
+        };
+      }
+      saveState();
+      render();
+    }
+
+    function renderKB() {
+      const allTags = getAllTags();
+      const q = ui.kbSearch.trim().toLowerCase();
+
+      const items = [];
+      if (ui.kbFilter === 'all' || ui.kbFilter === 'insights') {
+        state.insights.forEach(ins => items.push({ kind: 'insight', date: ins.createdAt, data: ins }));
+      }
+      if (ui.kbFilter === 'all' || ui.kbFilter === 'ideas') {
+        state.ideas.forEach(idea => items.push({ kind: 'idea', date: idea.createdAt, data: idea }));
+      }
+
+      const filtered = items
+        .filter(item => {
+          if (ui.kbTag !== 'all' && !(item.data.tags || []).includes(ui.kbTag)) return false;
+          if (!q) return true;
+          const hay = item.kind === 'insight'
+            ? `${item.data.essence} ${item.data.details} ${item.data.sourceTitle} ${(item.data.tags || []).join(' ')}`
+            : `${item.data.title} ${item.data.notes} ${(item.data.tags || []).join(' ')}`;
+          return hay.toLowerCase().includes(q);
+        })
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      return `
+        <header class="screen-header">
+          <div>
+            <div class="screen-subtitle">Мысли, находки и замыслы</div>
+            <h1 class="screen-title">База знаний</h1>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <div class="search-box">
+            ${ICONS.search}
+            <input placeholder="Поиск по мыслям, идеям и источникам..." value="${esc(ui.kbSearch)}" oninput="ui.kbSearch=this.value; renderPreserveFocus('kb-search')" id="kb-search" />
+          </div>
+
+          <div class="segmented">
+            <button class="${ui.kbFilter === 'all' ? 'active' : ''}" onclick="ui.kbFilter='all'; render()">Все</button>
+            <button class="${ui.kbFilter === 'insights' ? 'active' : ''}" onclick="ui.kbFilter='insights'; render()">Инсайты (${state.insights.length})</button>
+            <button class="${ui.kbFilter === 'ideas' ? 'active' : ''}" onclick="ui.kbFilter='ideas'; render()">Идеи (${state.ideas.length})</button>
+          </div>
+
+          <div class="chip-scroll">
+            <button class="chip ${ui.kbTag === 'all' ? 'active' : ''}" onclick="setKbTagByIdx(-1)">Все сферы</button>
+            ${allTags.map((t, idx) => `
+              <button class="chip ${ui.kbTag === t ? 'active' : ''}" onclick="setKbTagByIdx(${idx})">${esc(t)}</button>
+            `).join('')}
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="card empty-state">
+              Здесь будут жить мысли и идеи, к которым хочется возвращаться.<br/>
+              Сохраните первую запись текстом или голосом через кнопку «+» внизу.
+            </div>
+          ` : filtered.map(item => {
+            if (item.kind === 'insight') {
+              const ins = item.data;
+              const linkedPr = getLinkedPracticeForSource(ins.id);
+              return `
+                <div class="card">
+                  <div class="row-between" style="margin-bottom:8px;">
+                    <div class="row-gap">
+                      <span class="tag-mini badge-ochre">Инсайт</span>
+                      ${ins.audioId ? `<span class="tag-mini badge-sage">${ICONS.mic} Аудио</span>` : ''}
+                    </div>
+                    <span style="font-size:12px; color:var(--text-soft);">${formatRuDateShort(ins.createdAt)}</span>
+                  </div>
+                  <p class="kb-quote">«${esc(ins.essence)}»</p>
+                  ${ins.details ? `<p class="kb-details">${esc(ins.details)}</p>` : ''}
+                  ${renderVoicePlayerHtml(ins.audioId, ins.audioDuration)}
+                  ${ins.sourceTitle ? `<div style="font-size:12.5px; color:var(--text-muted); margin-top:8px;">${esc(ins.sourceType || 'Источник')}: ${esc(ins.sourceTitle)}</div>` : ''}
+                  ${ins.tags?.length ? `<div class="chip-row mt-2">${ins.tags.map(t => `<span class="tag-mini">${esc(t)}</span>`).join('')}</div>` : ''}
+
+                  <div class="kb-actions">
+                    ${linkedPr ? `
+                      <button class="btn btn-secondary btn-sm" style="color:var(--sage-dark);" onclick="openPracticeDetail('${linkedPr.id}')">
+                        В практике: ${esc(linkedPr.title)}
+                      </button>
+                    ` : `
+                      <button class="btn btn-primary btn-sm" onclick="insightToPractice('${ins.id}')">Проверить на практике</button>
+                    `}
+                    <button class="btn btn-secondary btn-sm" onclick="insightToIdea('${ins.id}')">Создать идею</button>
+                  </div>
+                </div>
+              `;
+            } else {
+              const idea = item.data;
+              const linkedPr = getLinkedPracticeForSource(idea.id);
+              return `
+                <div class="card">
+                  <div class="row-between" style="margin-bottom:8px;">
+                    <div class="row-gap">
+                      <span class="tag-mini badge-sand">Идея</span>
+                      <button class="tag-mini ${idea.status === 'focus' ? 'badge-ochre' : idea.status === 'done' ? 'badge-sage' : 'badge-sand'}"
+                        title="Нажмите, чтобы сменить статус"
+                        onclick="cycleIdeaStatus('${idea.id}')">
+                        ${IDEA_STATUS_LABELS[idea.status]} ↻
+                      </button>
+                      ${idea.audioId ? `<span class="tag-mini badge-sage">${ICONS.mic} Аудио</span>` : ''}
+                    </div>
+                    <span style="font-size:12px; color:var(--text-soft);">${formatRuDateShort(idea.createdAt)}</span>
+                  </div>
+                  <div style="font-size:16px; font-weight:600; line-height:1.35;">${esc(idea.title)}</div>
+                  ${idea.notes ? `<p class="kb-details">${esc(idea.notes)}</p>` : ''}
+                  ${renderVoicePlayerHtml(idea.audioId, idea.audioDuration)}
+                  ${idea.tags?.length ? `<div class="chip-row mt-2">${idea.tags.map(t => `<span class="tag-mini">${esc(t)}</span>`).join('')}</div>` : ''}
+
+                  <div class="kb-actions">
+                    ${linkedPr ? `
+                      <button class="btn btn-secondary btn-sm" style="color:var(--sage-dark);" onclick="openPracticeDetail('${linkedPr.id}')">
+                        Практика: ${esc(linkedPr.title)}
+                      </button>
+                    ` : `
+                      <button class="btn btn-primary btn-sm" onclick="ideaToPractice('${idea.id}')">Перевести в практику</button>
+                    `}
+                  </div>
+                </div>
+              `;
+            }
+          }).join('')}
+        </main>
+      `;
+    }
+
+    function renderOverview() {
+      const allTags = getAllTags();
+      const matchingPracticeIds = new Set(
+        state.practices
+          .filter(p => ui.overviewTag === 'all' || (p.tags || []).includes(ui.overviewTag))
+          .map(p => p.id)
+      );
+
+      const rhythmDays = [];
+      let activeDaysCount = 0;
+      for (let i = 13; i >= 0; i--) {
+        const dStr = offsetDateStr(i);
+        const dt = new Date();
+        dt.setDate(dt.getDate() - i);
+        const dayLogs = Object.values(state.logs).filter(l => l.date === dStr && matchingPracticeIds.has(l.practiceId));
+        const done = dayLogs.filter(l => l.status === 'done').length;
+        const partial = dayLogs.filter(l => l.status === 'partial').length;
+        const pause = dayLogs.filter(l => l.status === 'pause').length;
+        if (done + partial > 0) activeDaysCount++;
+        rhythmDays.push({ dayNum: dt.getDate(), done, partial, pause });
+      }
+      const maxBar = Math.max(2, ...rhythmDays.map(d => d.done + d.partial));
+
+      const workingPractices = state.practices.filter(
+        p => p.status === 'works' && matchingPracticeIds.has(p.id)
+      );
+
+      const filteredResults = state.results.filter(r => {
+        if (ui.overviewTag !== 'all' && r.practiceId && !matchingPracticeIds.has(r.practiceId)) return false;
+        if (ui.overviewVerdict !== 'all' && r.verdict !== ui.overviewVerdict) return false;
+        return true;
+      });
+
+      return `
+        <header class="screen-header">
+          <div>
+            <div class="screen-subtitle">Динамика и личная карта</div>
+            <h1 class="screen-title">Обзор</h1>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <div class="chip-scroll">
+            <button class="chip ${ui.overviewTag === 'all' ? 'active' : ''}" onclick="setOverviewTagByIdx(-1)">Все сферы</button>
+            ${allTags.map((t, idx) => `
+              <button class="chip ${ui.overviewTag === t ? 'active' : ''}" onclick="setOverviewTagByIdx(${idx})">${esc(t)}</button>
+            `).join('')}
+          </div>
+
+          <div class="card">
+            <div class="row-between">
+              <span class="section-label">Ритм за 14 дней</span>
+              <span class="tag-mini badge-sage">${activeDaysCount} из 14 дн. в ритме</span>
+            </div>
+            <div class="rhythm-bars">
+              ${rhythmDays.map(d => {
+                const score = d.done + d.partial * 0.6;
+                const h = score > 0 ? Math.max(18, Math.round((score / maxBar) * 60)) : (d.pause > 0 ? 12 : 8);
+                const cls = d.done > 0 ? 'has-done' : d.partial > 0 ? 'has-partial' : d.pause > 0 ? 'has-pause' : '';
+                return `
+                  <div class="rhythm-col">
+                    <div class="rhythm-bar ${cls}" style="height:${h}px;"></div>
+                    <span class="rhythm-day-num">${d.dayNum}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-top:8px;">
+              Паузы не обнуляют прогресс — важен общий живой ритм.
+            </p>
+          </div>
+
+          <div class="section-label-row">
+            <span class="section-label">Что работает для меня</span>
+          </div>
+
+          ${workingPractices.length === 0 ? `
+            <div class="card-soft" style="font-size:13.5px; color:var(--text-muted);">
+              Когда практика докажет свою пользу, переведите её в статус «Оставляю в жизни» — она закрепится здесь как ваш проверенный инструмент.
+            </div>
+          ` : workingPractices.map(p => `
+            <div class="card" style="background: #F6F9F5; border-color: rgba(92,111,88,0.25); cursor:pointer;" onclick="openPracticeDetail('${p.id}')">
+              <div class="row-between">
+                <strong style="font-size:15.5px;">${esc(p.title)}</strong>
+                <span class="tag-mini badge-sage">Работает</span>
+              </div>
+              <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+                Выполнено ${pluralRaz(getPracticeCompletionCount(p.id))} · ${esc(p.steps || '')}
+              </div>
+            </div>
+          `).join('')}
+
+          <div class="section-label-row" style="margin-top:6px;">
+            <span class="section-label">Лента результатов</span>
+            <button class="link-subtle" onclick="openSheet('result')">+ Результат</button>
+          </div>
+
+          <div class="chip-scroll">
+            <button class="chip ${ui.overviewVerdict === 'all' ? 'active' : ''}" onclick="ui.overviewVerdict='all'; render()">Все</button>
+            <button class="chip ${ui.overviewVerdict === 'works' ? 'active' : ''}" onclick="ui.overviewVerdict='works'; render()">Работает</button>
+            <button class="chip ${ui.overviewVerdict === 'unclear' ? 'active' : ''}" onclick="ui.overviewVerdict='unclear'; render()">Пока непонятно</button>
+            <button class="chip ${ui.overviewVerdict === 'no' ? 'active' : ''}" onclick="ui.overviewVerdict='no'; render()">Не подошло</button>
+          </div>
+
+          ${filteredResults.length === 0 ? `
+            <div class="card empty-state">
+              По выбранным фильтрам наблюдений пока нет.
+            </div>
+          ` : filteredResults.map(r => {
+            const pr = state.practices.find(p => p.id === r.practiceId);
+            return `
+              <div class="card">
+                <div class="row-between" style="margin-bottom:8px;">
+                  <span style="font-size:12.5px; color:var(--text-muted);">
+                    ${formatRuDateShort(r.date)}${r.completionCount ? ` · после ${pluralRaz(r.completionCount)}` : ''}
+                  </span>
+                  <span class="tag-mini ${r.verdict==='works'?'badge-sage':r.verdict==='unclear'?'badge-ochre':'badge-sand'}">
+                    ${VERDICT_LABELS[r.verdict]}
+                  </span>
+                </div>
+                ${pr ? `<div style="font-size:13px; font-weight:600; color:var(--sage-dark); margin-bottom:6px; cursor:pointer;" onclick="openPracticeDetail('${pr.id}', 'results')">${esc(pr.title)}</div>` : ''}
+                <p style="font-size:14.5px; line-height:1.5;">${esc(r.text)}</p>
+              </div>
+            `;
+          }).join('')}
+
+          <div class="card-soft mt-3" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="section-label">Управление прототипом</div>
+            <div class="chip-row">
+              <button class="btn btn-secondary btn-sm" onclick="exportDataJson()">Экспорт JSON</button>
+              <button class="btn btn-secondary btn-sm" onclick="replayOnboarding()">Пройти онбординг</button>
+              <button class="btn btn-secondary btn-sm" onclick="resetDemo()">Демо-данные</button>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted);">
+              Голосовые заметки хранятся локально в памяти этого браузера; JSON-копия сохраняет текстовые записи.
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderSheet() {
+      if (!ui.sheet) return '';
+      const { mode } = ui.sheet;
+      const d = ui.sheetDraft;
+      const tagsList = getAllTags();
+      const selectedTags = d.tags || [];
+
+      const renderTagsPicker = () => `
+        <div class="form-group">
+          <label class="form-label">Сферы (теги)</label>
+          <div class="chip-row">
+            ${tagsList.map((t, idx) => `
+              <button type="button" class="chip ${selectedTags.includes(t) ? 'active' : ''}" onclick="toggleDraftTagByIdx(${idx})">${esc(t)}</button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      let content = '';
+
+      if (mode === 'menu') {
+        content = `
+          <div class="row-between">
+            <h2 class="serif" style="font-size:21px; font-weight:500;">Быстрая запись</h2>
+            <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+          </div>
+          <p style="font-size:13.5px; color:var(--text-muted); margin-top:4px;">Что хочется зафиксировать прямо сейчас?</p>
+          <div class="quick-grid">
+            <button class="quick-tile" onclick="openSheet('insight')">
+              <div class="quick-tile-icon" style="background:var(--ochre-soft); color:#9A6436;">${ICONS.spark}</div>
+              <div>
+                <div style="font-weight:600; font-size:15px;">Инсайт</div>
+                <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">Текст, диктовка или голос</div>
+              </div>
+            </button>
+            <button class="quick-tile" onclick="openSheet('practice')">
+              <div class="quick-tile-icon" style="background:var(--sage-soft); color:var(--sage-dark);">${ICONS.compass}</div>
+              <div>
+                <div style="font-weight:600; font-size:15px;">Практика</div>
+                <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">Действие для проверки на себе</div>
+              </div>
+            </button>
+            <button class="quick-tile" onclick="openSheet('result')">
+              <div class="quick-tile-icon" style="background:var(--sage-soft); color:var(--sage-dark);">${ICONS.checkCircle}</div>
+              <div>
+                <div style="font-weight:600; font-size:15px;">Результат</div>
+                <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">Вывод и эффект практики</div>
+              </div>
+            </button>
+            <button class="quick-tile" onclick="openSheet('idea')">
+              <div class="quick-tile-icon" style="background:var(--sand-soft); color:var(--text);">${ICONS.bulb}</div>
+              <div>
+                <div style="font-weight:600; font-size:15px;">Идея</div>
+                <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">Замысел текстом или голосом</div>
+              </div>
+            </button>
+          </div>
+        `;
+      } else if (mode === 'insight') {
+        content = `
+          <div class="row-between" style="margin-bottom:14px;">
+            <h2 class="serif" style="font-size:21px; font-weight:500;">Новый инсайт</h2>
+            <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+          </div>
+          <form onsubmit="submitInsight(event)">
+            <div class="form-group">
+              <div class="label-with-mic">
+                <label class="form-label">Суть мысли (или запишите голосом ниже)</label>
+                ${renderDictateBtn('essence')}
+              </div>
+              <textarea name="essence" class="textarea" data-autofocus placeholder="Что откликнулось и хочется не потерять?" oninput="updateDraft('essence', this.value)">${esc(d.essence)}</textarea>
+              ${renderDictationStatus('essence')}
+            </div>
+
+            ${renderVoiceRecorderBox()}
+
+            <button type="button" class="optional-toggle" onclick="ui.sheetShowOptional=!ui.sheetShowOptional; render()">
+              ${ui.sheetShowOptional ? '− Скрыть детали и источник' : '+ Добавить источник, цитату или теги'}
+            </button>
+            ${ui.sheetShowOptional ? `
+              <div class="form-group">
+                <label class="form-label">Подробности или цитата</label>
+                <textarea name="details" class="textarea" style="min-height:70px;" placeholder="Детали, если хочется развернуть мысль..." oninput="updateDraft('details', this.value)">${esc(d.details)}</textarea>
+              </div>
+              <div style="display:grid; grid-template-columns: 1fr 1.3fr; gap:10px;">
+                <div class="form-group">
+                  <label class="form-label">Тип источника</label>
+                  <select name="sourceType" class="select" onchange="updateDraft('sourceType', this.value)">
+                    ${SOURCE_TYPES.map(st => `<option value="${st}" ${d.sourceType === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Название / ссылка</label>
+                  <input name="sourceTitle" class="input" placeholder="Книга, канал..." value="${esc(d.sourceTitle)}" oninput="updateDraft('sourceTitle', this.value)" />
+                </div>
+              </div>
+              ${renderTagsPicker()}
+            ` : ''}
+            <button type="submit" class="btn btn-primary" style="width:100%;">Сохранить инсайт</button>
+          </form>
+        `;
+      } else if (mode === 'idea') {
+        content = `
+          <div class="row-between" style="margin-bottom:14px;">
+            <h2 class="serif" style="font-size:21px; font-weight:500;">Новая идея</h2>
+            <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+          </div>
+          <form onsubmit="submitIdea(event)">
+            <div class="form-group">
+              <div class="label-with-mic">
+                <label class="form-label">Суть идеи (или запишите голосом ниже)</label>
+                ${renderDictateBtn('title')}
+              </div>
+              <input name="title" class="input" data-autofocus placeholder="Что пришло в голову? Можно одной строкой..." value="${esc(d.title)}" oninput="updateDraft('title', this.value)" />
+              ${renderDictationStatus('title')}
+            </div>
+
+            ${renderVoiceRecorderBox()}
+
+            <button type="button" class="optional-toggle" onclick="ui.sheetShowOptional=!ui.sheetShowOptional; render()">
+              ${ui.sheetShowOptional ? '− Скрыть заметки и теги' : '+ Добавить детали или теги'}
+            </button>
+            ${ui.sheetShowOptional ? `
+              <div class="form-group">
+                <div class="label-with-mic">
+                  <label class="form-label">Заметки</label>
+                  ${renderDictateBtn('notes')}
+                </div>
+                <textarea name="notes" class="textarea" style="min-height:74px;" placeholder="Первые штрихи или шаги..." oninput="updateDraft('notes', this.value)">${esc(d.notes)}</textarea>
+                ${renderDictationStatus('notes')}
+              </div>
+              ${renderTagsPicker()}
+            ` : ''}
+            <button type="submit" class="btn btn-primary" style="width:100%;">Сохранить идею</button>
+          </form>
+        `;
+      } else if (mode === 'practice') {
+        content = `
+          <div class="row-between" style="margin-bottom:14px;">
+            <h2 class="serif" style="font-size:21px; font-weight:500;">Новая практика</h2>
+            <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+          </div>
+          <form onsubmit="submitPractice(event)">
+            <div class="form-group">
+              <div class="label-with-mic">
+                <label class="form-label">Название практики</label>
+                ${renderDictateBtn('title')}
+              </div>
+              <input name="title" class="input" data-autofocus placeholder="Например: Вечерние 3 строчки благодарности" value="${esc(d.title)}" oninput="updateDraft('title', this.value)" />
+              ${renderDictationStatus('title')}
+            </div>
+            <div class="form-group">
+              <div class="label-with-mic">
+                <label class="form-label">Суть и шаги (короткая шпаргалка)</label>
+                ${renderDictateBtn('steps')}
+              </div>
+              <textarea name="steps" class="textarea" style="min-height:74px;" placeholder="Как именно выполнять, чтобы не искать заново..." oninput="updateDraft('steps', this.value)">${esc(d.steps)}</textarea>
+              ${renderDictationStatus('steps')}
+            </div>
+            <button type="button" class="optional-toggle" onclick="ui.sheetShowOptional=!ui.sheetShowOptional; render()">
+              ${ui.sheetShowOptional ? '− Скрыть ритм и гипотезу' : '+ Настроить ритм, гипотезу и теги'}
+            </button>
+            ${ui.sheetShowOptional ? `
+              <div class="form-group">
+                <label class="form-label">Гипотеза / Зачем делаю</label>
+                <input name="hypothesis" class="input" placeholder="Какой эффект хочу проверить..." value="${esc(d.hypothesis)}" oninput="updateDraft('hypothesis', this.value)" />
+              </div>
+              <div style="display:grid; grid-template-columns: 1.3fr 1fr; gap:10px;">
+                <div class="form-group">
+                  <label class="form-label">Ритм</label>
+                  <select name="rhythm" class="select" onchange="updateDraft('rhythm', this.value)">
+                    ${['Ежедневно', '3–4 раза в неделю', 'По будням', 'По запросу'].map(r => `<option value="${r}" ${d.rhythm === r ? 'selected' : ''}>${r}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Спринт (дней)</label>
+                  <select name="sprintDays" class="select" onchange="updateDraft('sprintDays', this.value)">
+                    <option value="7" ${d.sprintDays === '7' ? 'selected' : ''}>7 дней</option>
+                    <option value="14" ${d.sprintDays === '14' ? 'selected' : ''}>14 дней</option>
+                    <option value="30" ${d.sprintDays === '30' ? 'selected' : ''}>30 дней</option>
+                    <option value="0" ${d.sprintDays === '0' ? 'selected' : ''}>Бессрочно</option>
+                  </select>
+                </div>
+              </div>
+              ${renderTagsPicker()}
+            ` : ''}
+            <button type="submit" class="btn btn-primary" style="width:100%;">Запустить практику</button>
+          </form>
+        `;
+      } else if (mode === 'result') {
+        content = `
+          <div class="row-between" style="margin-bottom:14px;">
+            <h2 class="serif" style="font-size:21px; font-weight:500;">Записать результат</h2>
+            <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+          </div>
+          <form onsubmit="submitResult(event)">
+            <div class="form-group">
+              <label class="form-label">К какой практике относится</label>
+              <select name="practiceId" class="select" onchange="updateDraft('practiceId', this.value)">
+                <option value="">Общее наблюдение (без практики)</option>
+                ${state.practices.map(p => `
+                  <option value="${p.id}" ${d.practiceId === p.id ? 'selected' : ''}>${esc(p.title)}</option>
+                `).join('')}
+              </select>
+            </div>
+            <div class="form-group">
+              <div class="label-with-mic">
+                <label class="form-label">Что изменилось / какие наблюдения?</label>
+                ${renderDictateBtn('text')}
+              </div>
+              <textarea name="text" class="textarea" data-autofocus placeholder="Опишите живое ощущение: что сработало, что мешало, какой есть сдвиг..." oninput="updateDraft('text', this.value)">${esc(d.text)}</textarea>
+              ${renderDictationStatus('text')}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Вердикт на сейчас</label>
+              <select name="verdict" class="select" onchange="updateDraft('verdict', this.value)">
+                <option value="works" ${d.verdict === 'works' ? 'selected' : ''}>Работает</option>
+                <option value="unclear" ${d.verdict === 'unclear' ? 'selected' : ''}>Пока непонятно</option>
+                <option value="no" ${d.verdict === 'no' ? 'selected' : ''}>Не подошло</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Сохранить наблюдение</button>
+          </form>
+        `;
+      }
+
+      return `
+        <div class="sheet-backdrop" onclick="if(event.target===this) closeSheet()">
+          <div class="sheet">
+            <div class="sheet-handle"></div>
+            ${content}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBottomNav() {
+      const showTip = !state.userPrefs.seenPlusTip && ui.tab === 'today';
+      return `
+        <nav class="bottom-nav">
+          <button class="nav-item ${ui.tab === 'today' ? 'active' : ''}" onclick="ui.tab='today'; render()">
+            ${ICONS.sun}
+            <span>Сегодня</span>
+          </button>
+          <button class="nav-item ${ui.tab === 'practices' ? 'active' : ''}" onclick="ui.tab='practices'; render()">
+            ${ICONS.compass}
+            <span>Практики</span>
+          </button>
+          <div class="nav-plus-wrap">
+            ${showTip ? `
+              <div class="plus-tooltip" onclick="state.userPrefs.seenPlusTip=true; saveState(); render()">
+                Сюда можно быстро сбросить идею, инсайт или голосовую заметку
+              </div>
+            ` : ''}
+            <button class="nav-plus" aria-label="Добавить" onclick="openSheet('menu')">
+              ${ICONS.plus}
+            </button>
+          </div>
+          <button class="nav-item ${ui.tab === 'kb' ? 'active' : ''}" onclick="ui.tab='kb'; render()">
+            ${ICONS.book}
+            <span>База</span>
+          </button>
+          <button class="nav-item ${ui.tab === 'overview' ? 'active' : ''}" onclick="ui.tab='overview'; render()">
+            ${ICONS.waves}
+            <span>Обзор</span>
+          </button>
+        </nav>
+      `;
+    }
+
+    function hydrateAudioPlayers() {
+      const els = document.querySelectorAll('audio[data-audio-id]');
+      els.forEach(async (el) => {
+        const id = el.getAttribute('data-audio-id');
+        if (!id) return;
+        if (id === '__draft__') {
+          if (voiceRec.draftUrl && el.src !== voiceRec.draftUrl) {
+            el.src = voiceRec.draftUrl;
+          }
+          return;
+        }
+        const url = await getAudioUrl(id);
+        if (url && document.body.contains(el)) {
+          if (el.src !== url) el.src = url;
+        } else if (!url && document.body.contains(el)) {
+          const wrap = el.closest('.voice-player-card');
+          if (wrap) {
+            wrap.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Аудиозапись хранится на устройстве, где была записана</div>`;
+          }
+        }
+      });
+    }
+
+    function render() {
+      const root = document.getElementById('app');
+      try {
+        if (!state.onboarded) {
+          root.innerHTML = renderOnboarding();
+          return;
+        }
+
+        let screenHtml = '';
+        if (ui.tab === 'today') screenHtml = renderToday();
+        else if (ui.tab === 'practices') screenHtml = renderPractices();
+        else if (ui.tab === 'kb') screenHtml = renderKB();
+        else screenHtml = renderOverview();
+
+        root.innerHTML = `
+          ${screenHtml}
+          ${renderBottomNav()}
+          ${ui.detailPracticeId ? renderPracticeDetail() : ''}
+          ${renderSheet()}
+          ${ui.toast ? `<div class="toast">${esc(ui.toast)}</div>` : ''}
+        `;
+        hydrateAudioPlayers();
+      } catch (err) {
+        root.innerHTML = `
+          <div class="onboarding">
+            <div>
+              <h1 class="ob-title">Сбой загрузки данных</h1>
+              <p class="ob-desc">Похоже, в памяти браузера сохранились повреждённые данные. Нажмите кнопку ниже, чтобы восстановить чистый старт.</p>
+            </div>
+            <button class="btn btn-primary" onclick="localStorage.removeItem('${STORAGE_KEY}'); location.reload()">Восстановить приложение</button>
+          </div>
+        `;
+      }
+    }
+
+    function renderPreserveFocus(inputId) {
+      const el = document.getElementById(inputId);
+      const pos = el ? el.selectionStart : null;
+      render();
+      const next = document.getElementById(inputId);
+      if (next) {
+        next.focus();
+        if (pos !== null) next.setSelectionRange(pos, pos);
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (ui.sheet) closeSheet();
+        else if (ui.detailPracticeId) { ui.detailPracticeId = null; render(); }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
